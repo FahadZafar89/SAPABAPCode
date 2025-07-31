@@ -1,0 +1,40 @@
+managed implementation in class ZBP_I_TRAVEL_JLS unique;
+
+define behavior for ZI_TRAVEL_JLS
+persistent table ztravel_jls
+lock master
+authorization master ( global )
+etag master last_changed_at
+{
+  field ( numbering : managed, readonly ) travel_uuid;
+  field ( readonly ) created_by, created_at, last_changed_by, last_changed_at;
+  field ( mandatory ) agency_id, customer_id, begin_date, end_date, overall_status;
+
+  create;
+  update;
+  delete;
+
+  action ( features : instance ) approve result [1] $self;
+  action ( features : instance ) reject result [1] $self;
+
+  association _Booking { create; }
+
+  mapping for ztravel_jls
+  {
+    travel_uuid = travel_uuid;
+    travel_id = travel_id;
+    agency_id = agency_id;
+    customer_id = customer_id;
+    begin_date = begin_date;
+    end_date = end_date;
+    booking_fee = booking_fee;
+    total_price = total_price;
+    currency_code = currency_code;
+    description = description;
+    overall_status = overall_status;
+    created_by = created_by;
+    created_at = created_at;
+    last_changed_by = last_changed_by;
+    last_changed_at = last_changed_at;
+  }
+}

@@ -1,0 +1,86 @@
+@Metadata.layer: #CORE
+annotate view ZC_TRAVEL_JLS with
+{
+  @UI.headerInfo: {
+    typeName: 'Travel',
+    typeNamePlural: 'Travels',
+    title: {
+      type: #STANDARD,
+      value: 'travel_id'
+    },
+    description: {
+      type: #STANDARD,
+      value: 'description'
+    }
+  }
+
+  @UI.facet: [
+    {
+      id: 'Travel',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Travel Details',
+      position: 10
+    },
+    {
+      id: 'Bookings',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Bookings',
+      position: 20,
+      targetElement: '_Booking'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  travel_id;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  agency_id;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 30 }]
+  customer_id;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @UI.identification: [{ position: 40 }]
+  begin_date;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM }]
+  @UI.identification: [{ position: 50 }]
+  end_date;
+
+  @UI.lineItem: [{ position: 60, importance: #HIGH }]
+  @UI.identification: [{ position: 60 }]
+  overall_status;
+
+  @UI.lineItem: [ {
+    position: 70,
+    type: #FOR_ACTION,
+    dataAction: 'approve',
+    label: 'Approve'
+  } ]
+  @UI.identification: [ {
+    position: 70,
+    type: #FOR_ACTION,
+    dataAction: 'approve',
+    label: 'Approve'
+  } ]
+  travel_uuid;
+
+  @UI.lineItem: [ {
+    position: 80,
+    type: #FOR_ACTION,
+    dataAction: 'reject',
+    label: 'Reject'
+  } ]
+  @UI.identification: [ {
+    position: 80,
+    type: #FOR_ACTION,
+    dataAction: 'reject',
+    label: 'Reject'
+  } ]
+  travel_uuid;
+}

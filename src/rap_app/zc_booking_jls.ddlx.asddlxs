@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+annotate view ZC_BOOKING_JLS with
+{
+  @UI.headerInfo: {
+    typeName: 'Booking',
+    typeNamePlural: 'Bookings',
+    title: {
+      type: #STANDARD,
+      value: 'booking_id'
+    }
+  }
+
+  @UI.facet: [
+    {
+      id: 'Booking',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Booking Details',
+      position: 10
+    }
+  ]
+
+  @UI.lineItem: [
+    { position: 10, importance: #HIGH, label: 'Booking ID' }
+  ]
+  @UI.identification: [{ position: 10 }]
+  booking_id;
+
+  @UI.lineItem: [
+    { position: 20, importance: #HIGH, label: 'Booking Date' }
+  ]
+  @UI.identification: [{ position: 20 }]
+  booking_date;
+
+  @UI.lineItem: [
+    { position: 30, importance: #HIGH, label: 'Customer' }
+  ]
+  @UI.identification: [{ position: 30 }]
+  customer_id;
+
+  @UI.lineItem: [
+    { position: 40, importance: #HIGH, label: 'Carrier' }
+  ]
+  @UI.identification: [{ position: 40 }]
+  carrier_id;
+
+  @UI.lineItem: [
+    { position: 50, importance: #HIGH, label: 'Flight Date' }
+  ]
+  @UI.identification: [{ position: 50 }]
+  flight_date;
+
+  @UI.lineItem: [
+    { position: 60, importance: #HIGH, label: 'Status' }
+  ]
+  @UI.identification: [{ position: 60 }]
+  booking_status;
+}

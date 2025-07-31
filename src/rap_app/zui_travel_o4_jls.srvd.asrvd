@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for Travel App'
+define service ZUI_TRAVEL_O4_JLS {
+  expose ZC_TRAVEL_JLS as Travel;
+  expose ZC_BOOKING_JLS as Booking;
+}

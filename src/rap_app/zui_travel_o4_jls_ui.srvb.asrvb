@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service binding for Travel App'
+@OData.endpoint.protocolVersion: '4.0'
+define service ZUI_TRAVEL_O4_JLS binding type ODATA_V4_UI {
+  service-definition ZUI_TRAVEL_O4_JLS;
+  service-version '0001';
+}

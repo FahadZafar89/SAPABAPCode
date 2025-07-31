@@ -1,0 +1,31 @@
+managed implementation in class ZBP_I_BOOKING_JLS unique;
+
+define behavior for ZI_BOOKING_JLS
+persistent table zbooking_jls
+lock dependent by _Travel
+authorization dependent by _Travel
+etag master last_changed_at
+{
+  field ( numbering : managed, readonly ) booking_uuid;
+  field ( readonly ) travel_uuid;
+
+  update;
+  delete;
+
+  association _Travel;
+
+  mapping for zbooking_jls
+  {
+    booking_uuid = booking_uuid;
+    travel_uuid = travel_uuid;
+    booking_id = booking_id;
+    booking_date = booking_date;
+    customer_id = customer_id;
+    carrier_id = carrier_id;
+    connection_id = connection_id;
+    flight_date = flight_date;
+    flight_price = flight_price;
+    currency_code = currency_code;
+    booking_status = booking_status;
+  }
+}
